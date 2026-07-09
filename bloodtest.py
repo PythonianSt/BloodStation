@@ -180,18 +180,29 @@ rbs = st.number_input(
 rbs_status = rbs_color(rbs)
 st.markdown(f"### RBS: {rbs:.0f} mg/dL — {color_label(rbs_status)}")
 
-tube1 = st.checkbox("ใส่เลือดใน heparinized capillary tube หลอดที่ 1 แล้ว")
-tube2 = st.checkbox("ใส่เลือดใน heparinized capillary tube หลอดที่ 2 แล้ว")
-tube3 = st.checkbox("ใส่เลือดใน heparinized capillary tube หลอดที่ 3 แล้ว")
+hct = st.number_input(
+    "Hematocrit (Hct) %",
+    min_value=0.0,
+    max_value=80.0,
+    step=0.1
+)
 
-all_tubes_ok = tube1 and tube2 and tube3
+waist = st.number_input(
+    "Waist Circumference (cm)",
+    min_value=0.0,
+    max_value=250.0,
+    step=0.1
+)
 
-if all_tubes_ok:
-    tube_status = "complete"
-    st.success("เก็บ heparinized capillary tubes ครบ 3 หลอด")
+tube_done = st.checkbox("ใส่เลือดใน heparinized capillary tube หลอดแล้ว")
+
+all_tubes_ok = tube_done
+tube_status = "complete" if tube_done else "incomplete"
+
+if tube_done:
+    st.success("ยืนยันการเก็บเลือดใน heparinized capillary tube แล้ว")
 else:
-    tube_status = "incomplete"
-    st.warning("ยังเก็บ heparinized capillary tubes ไม่ครบ 3 หลอด")
+    st.warning("กรุณายืนยันการเก็บเลือดใน heparinized capillary tube")
 
 st.subheader("3) ยืนยันก่อนบันทึก")
 
@@ -203,9 +214,9 @@ summary = {
     "RBS": round(rbs, 0),
     "RBS_status": rbs_status,
     "RBS_checked": rbs_checked,
-    "capillary_tube_1": tube1,
-    "capillary_tube_2": tube2,
-    "capillary_tube_3": tube3,
+    "Hct_percent": round(hct,1),
+    "Waist_circumference_cm": round(waist,1),
+    "capillary_tube_done": tube_done,
     "capillary_tube_status": tube_status,
 }
 
